@@ -123,8 +123,8 @@ export default function App() {
                   "service_tc83qtk",      // Replace
                   "template_6z26wly",     // Replace
                   {
-                    from_name: e.target.name.value,
-                    from_email: e.target.email.value,
+                    name: e.target.name.value,
+                    email: e.target.email.value,
                     message: e.target.message.value,
                   },
                   "TSLA08majE3qq2Ogb"       // Replace
