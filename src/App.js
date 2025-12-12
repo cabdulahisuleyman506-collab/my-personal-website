@@ -120,14 +120,14 @@ export default function App() {
 
               emailjs
                 .send(
-                  "service_id",      // Replace
-                  "template_id",     // Replace
+                  "service_tc83qtk",      // Replace
+                  "template_6z26wly",     // Replace
                   {
                     from_name: e.target.name.value,
                     from_email: e.target.email.value,
                     message: e.target.message.value,
                   },
-                  "public_key"       // Replace
+                  "TSLA08majE3qq2Ogb"       // Replace
                 )
                 .then(() => alert("Message sent!"))
                 .catch(() => alert("Failed to send message"));
