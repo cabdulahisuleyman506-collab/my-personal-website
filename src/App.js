@@ -1,23 +1,46 @@
-import React from "react";
+import React, { useState } from "react";
 import emailjs from "emailjs-com";
 
 export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-gray-50 text-gray-900 font-sans">
+
       {/* HEADER */}
       <header className="w-full py-6 shadow bg-white">
         <div className="max-w-5xl mx-auto flex items-center justify-between px-4">
           <h1 className="text-2xl font-bold text-blue-600">Abdullah Suleiman</h1>
-          <nav className="space-x-6 text-lg font-medium">
+
+          {/* DESKTOP MENU */}
+          <nav className="hidden md:flex space-x-6 text-lg font-medium">
             <a href="#about" className="hover:text-blue-600 transition">About</a>
             <a href="#skills" className="hover:text-blue-600 transition">Skills</a>
             <a href="#projects" className="hover:text-blue-600 transition">Projects</a>
             <a href="#contact" className="hover:text-blue-600 transition">Contact</a>
           </nav>
+
+          {/* MOBILE BUTTON */}
+          <button
+            className="md:hidden text-3xl font-bold text-blue-600"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            ☰
+          </button>
         </div>
+
+        {/* MOBILE DROPDOWN */}
+        {menuOpen && (
+          <div className="md:hidden bg-white shadow-xl px-6 py-4 space-y-4 text-lg font-medium">
+            <a href="#about" className="block hover:text-blue-600">About</a>
+            <a href="#skills" className="block hover:text-blue-600">Skills</a>
+            <a href="#projects" className="block hover:text-blue-600">Projects</a>
+            <a href="#contact" className="block hover:text-blue-600">Contact</a>
+          </div>
+        )}
       </header>
 
-      {/* HERO SECTION */}
+      {/* HERO */}
       <section className="max-w-5xl mx-auto px-4 py-20 text-center">
         <h2 className="text-4xl md:text-6xl font-extrabold text-gray-800 leading-tight">
           Hi, I'm <span className="text-blue-600">Abdullah</span>
@@ -31,37 +54,44 @@ export default function App() {
         </button>
       </section>
 
-      {/* ABOUT SECTION */}
+      {/* ABOUT */}
       <section id="about" className="bg-white py-20">
         <div className="max-w-5xl mx-auto px-4">
           <h3 className="text-3xl font-bold text-blue-600 mb-6">About Me</h3>
           <p className="text-lg text-gray-700 leading-relaxed">
             I am a Software Developer who loves building modern, clean, and scalable applications.
-            I specialize in front‑end development using <strong>HTML</strong>, <strong>CSS</strong>, <strong>JavaScript</strong>, and <strong>React</strong>.
+            I specialize in front-end development using <strong>HTML</strong>, <strong>CSS</strong>, <strong>JavaScript</strong>, and <strong>React</strong>.
           </p>
         </div>
       </section>
 
-      {/* SKILLS SECTION */}
+      {/* SKILLS */}
       <section id="skills" className="py-20 bg-gray-100">
         <div className="max-w-5xl mx-auto px-4">
           <h3 className="text-3xl font-bold text-blue-600 mb-10">Skills</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            {["HTML", "CSS", "JavaScript", "React", "Git", "Responsive Design", "UI/UX Basics", "APIs"].map(
-              (skill, index) => (
-                <div
-                  key={index}
-                  className="bg-white shadow rounded-xl py-6 text-lg font-semibold hover:shadow-lg transition"
-                >
-                  {skill}
-                </div>
-              )
-            )}
+            {[
+              "HTML",
+              "CSS",
+              "JavaScript",
+              "React",
+              "Git",
+              "Responsive Design",
+              "UI/UX Basics",
+              "APIs",
+            ].map((skill, index) => (
+              <div
+                key={index}
+                className="bg-white shadow rounded-xl py-6 text-lg font-semibold hover:shadow-lg transition"
+              >
+                {skill}
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* PROJECTS SECTION */}
+      {/* PROJECTS */}
       <section id="projects" className="py-20 bg-white">
         <div className="max-w-5xl mx-auto px-4">
           <h3 className="text-3xl font-bold text-blue-600 mb-10">Projects</h3>
@@ -78,7 +108,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* CONTACT SECTION */}
+      {/* CONTACT */}
       <section id="contact" className="py-20 bg-gray-100">
         <div className="max-w-5xl mx-auto px-4 text-center">
           <h3 className="text-3xl font-bold text-blue-600 mb-6">Contact Me</h3>
@@ -90,14 +120,14 @@ export default function App() {
 
               emailjs
                 .send(
-                  "service_tc83qtk", // Replace with your EmailJS service ID
-                  "template_6z26wly", // Replace with your EmailJS template ID
+                  "service_id",      // Replace
+                  "template_id",     // Replace
                   {
-                    name: e.target.name.value,
-                    email: e.target.email.value,
+                    from_name: e.target.name.value,
+                    from_email: e.target.email.value,
                     message: e.target.message.value,
                   },
-                  "TSLA08majE3qq2Ogb" // Replace with your EmailJS public key
+                  "public_key"       // Replace
                 )
                 .then(() => alert("Message sent!"))
                 .catch(() => alert("Failed to send message"));
@@ -106,38 +136,20 @@ export default function App() {
           >
             <div>
               <label className="block font-semibold mb-2">Name</label>
-              <input
-                type="text"
-                name="name"
-                className="w-full p-3 border rounded-lg"
-                required
-              />
+              <input type="text" name="name" className="w-full p-3 border rounded-lg" required />
             </div>
 
             <div>
               <label className="block font-semibold mb-2">Email</label>
-              <input
-                type="email"
-                name="email"
-                className="w-full p-3 border rounded-lg"
-                required
-              />
+              <input type="email" name="email" className="w-full p-3 border rounded-lg" required />
             </div>
 
             <div>
               <label className="block font-semibold mb-2">Message</label>
-              <textarea
-                name="message"
-                rows="5"
-                className="w-full p-3 border rounded-lg"
-                required
-              ></textarea>
+              <textarea name="message" rows="5" className="w-full p-3 border rounded-lg" required></textarea>
             </div>
 
-            <button
-              type="submit"
-              className="w-full py-3 bg-blue-600 text-white rounded-xl text-lg shadow hover:bg-blue-700 transition"
-            >
+            <button type="submit" className="w-full py-3 bg-blue-600 text-white rounded-xl text-lg shadow hover:bg-blue-700 transition">
               Send Message
             </button>
           </form>
